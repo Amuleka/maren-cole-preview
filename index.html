@@ -248,7 +248,7 @@ form{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:28px var(--
 </style>
 </head>
 <body>
-<div class="stick" aria-hidden="true"><a class="mk" href="#top">MAREN COLE</a><nav class="k"><a href="portfolio.html">Portfolio</a><a href="about.html">About</a><a href="investment.html">Investment</a><a href="journal.html">Journal</a></nav><a class="k r lnk" href="#inquire">Inquire</a></div>
+<div class="stick" inert><a class="mk" href="#top">MAREN COLE</a><nav class="k"><a href="portfolio.html">Portfolio</a><a href="about.html">About</a><a href="investment.html">Investment</a><a href="journal.html">Journal</a></nav><a class="k r lnk" href="#inquire">Inquire</a></div>
 
 <header id="top">
   <div class="bar k">
@@ -396,7 +396,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.fx').forEach(el=>io.observe(el));
 const st=document.querySelector('.stick'),mb=document.querySelector('.mbar');let pastCover=false,formIn=false,footIn=false;
 const upd=()=>mb.classList.toggle('on',pastCover&&!formIn&&!footIn);
-new IntersectionObserver(([e])=>{pastCover=!e.isIntersecting;st.classList.toggle('on',pastCover);upd()}).observe(document.querySelector('.cover figure'));
+new IntersectionObserver(([e])=>{pastCover=!e.isIntersecting;st.classList.toggle('on',pastCover);st.toggleAttribute('inert',!pastCover);upd()}).observe(document.querySelector('.cover figure'));
 new IntersectionObserver(([e])=>{formIn=e.isIntersecting;upd()}).observe(document.getElementById('inquire'));
 new IntersectionObserver(([e])=>{footIn=e.isIntersecting;upd()}).observe(document.querySelector('.colo'));
 const pm=document.getElementById('pm'),mbt=document.querySelector('.menu');let lastF;
